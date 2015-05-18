@@ -64,7 +64,7 @@ Reboot the Raspberry Pi.
     iface br0 inet dhcp
     bridge_ports eth0 wlan0
 ```
-10. `sudo nano /etc/hostapd/hostapd.conf`
+  10. `sudo nano /etc/hostapd/hostapd.conf`
 ```
 interface=wlan0
 driver=rtl871xdrv
@@ -79,4 +79,30 @@ wpa_pairwise=TKIP
 rsn_pairwise=CCMP
 auth_algs=1
 macaddr_acl=0 
+```
+  11. Shut down the Raspberry Pi and disconnect the power cable.
+  12. Plug in the Wifi dongle.
+  13. Plug the Raspberry Pi back in and restart it.
+  14. You should see the `tempcontroller` hotspot available shortly.
+
+### Install Temperature Controller software
+
+```
+sudo apt-get update && apt-get install -y \
+    python-pip \
+    python-dev \
+    libffi-dev \
+    python-numpy \
+    nginx \
+    redis-server
+
+sudo pip install \
+    RPIO==0.10.0 \
+    argparse==1.2.1 \
+    bottle==0.12.8 \
+    cffi==0.8.6 \
+    pycparser==2.10 \
+    redis==2.10.3 \
+    smbus-cffi==0.4.1 \
+    wsgiref==0.1.2
 ```
