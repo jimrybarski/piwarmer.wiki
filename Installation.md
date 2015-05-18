@@ -81,12 +81,13 @@ auth_algs=1
 macaddr_acl=0 
 ```
   11. Shut down the Raspberry Pi and disconnect the power cable.
-  12. Plug in the Wifi dongle.
+  12. Plug in the Wifi dongle and attach the thermocouple and GPIO connectors.
   13. Plug the Raspberry Pi back in and restart it.
   14. You should see the `tempcontroller` hotspot available shortly.
 
 ### Install Temperature Controller software
 
+1. Install packages:
 ```
 sudo apt-get update && apt-get install -y \
     git \
@@ -95,7 +96,8 @@ sudo apt-get update && apt-get install -y \
     libffi-dev \
     python-numpy \
     nginx \
-    redis-server
+    redis-server \
+    supervisor
 
 sudo pip install \
     RPIO==0.10.0 \
@@ -107,3 +109,14 @@ sudo pip install \
     smbus-cffi==0.4.1 \
     wsgiref==0.1.2
 ```
+
+2. `cd /opt/ && sudo git clone https://github.com/jimrybarski/raspberrypid.git` && cd raspberrypid
+3. `cp api.conf /etc/supervisor/conf.d/`
+4. `cp backend.conf /etc/supervisor/conf.d/`
+5. `cp frontend/config/temperature.controller.conf /etc/nginx/conf.d/`
+6.  Add `temperature.controller` to `/etc/hosts` at the end of the line that begins with `127.0.0.1`
+7. `mkdir -p /var/log/temperatures`
+
+. `sudo supervisorctl reread && sudo supervisorctl reload`
+
+The backend should be running now.
