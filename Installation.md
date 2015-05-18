@@ -89,6 +89,7 @@ macaddr_acl=0
 
 ```
 sudo apt-get update && apt-get install -y \
+    git \
     python-pip \
     python-dev \
     libffi-dev \
