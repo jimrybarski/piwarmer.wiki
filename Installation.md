@@ -21,7 +21,62 @@ Get NOOBS from [here](https://www.raspberrypi.org/downloads/).
   5. Make sure your Ethernet connection is shared. Put the SD card in the Raspberry Pi and power it up.
   6. <b>Wait 20-30 minutes</b> for the OS to install and configure itself.
   7. Observe `/var/log/syslog` and get the Pi's IP address.
-  8. `ssh pi@IP_ADDRESS` with password `raspberry`
+  8. `ssh pi@IP_ADDRESS` with password `raspberry` (even if you changed it on `os.json` it won't make a difference)
 
 The instructions for that came from [here](http://raspberrypi.stackexchange.com/questions/15192/installing-raspbian-from-noobs-without-display).
 
+### Upgrayedd
+
+Run `sudo apt-get update && sudo apt-get upgrade -y` after SSHing in.
+
+### Configure Hardware
+
+Run `sudo raspi-config`, choose `Advanced Options` select the following:
+
+```
+update
+I2C
+```
+
+Reboot the Raspberry Pi.
+
+### Install WiFi
+
+  1. `sudo apt-get install bridge-utils hostapd`
+  2. `wget http://www.daveconroy.com/wp3/wp-content/uploads/2013/07/hostapd.zip`
+  3. `unzip hostapd.zip`
+  4. `sudo mv /usr/sbin/hostapd /usr/sbin/hostapd.bak`
+  5. `sudo mv hostapd /usr/sbin/hostapd.edimax`
+  6. `sudo ln -sf /usr/sbin/hostapd.edimax /usr/sbin/hostapd`
+  7. `sudo chown root.root /usr/sbin/hostapd`
+  8. `sudo chmod 755 /usr/sbin/hostapd`
+  9. `sudo nano /etc/network/interfaces`
+```
+    #loopback adapter
+    auto lo
+    iface lo inet loopback
+
+    #wired adapter
+    iface eth0 inet dhcp
+
+    #bridge
+    auto br0
+    iface br0 inet dhcp
+    bridge_ports eth0 wlan0
+```
+10. `sudo nano /etc/hostapd/hostapd.conf`
+```
+interface=wlan0
+driver=rtl871xdrv
+bridge=br0
+ssid=tempcontrol
+channel=1
+wmm_enabled=0
+wpa=1
+wpa_passphrase=tempcontrol
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP
+rsn_pairwise=CCMP
+auth_algs=1
+macaddr_acl=0 
+```
