@@ -89,17 +89,19 @@ macaddr_acl=0
 
 1. Install packages:
 ```
-sudo apt-get update && apt-get install -y \
+apt-get update && apt-get install -y \
     git \
     python-pip \
     python-dev \
     libffi-dev \
     python-numpy \
+    python-smbus \
+    i2c-tools \
     nginx \
     redis-server \
     supervisor
 
-sudo pip install \
+pip install \
     RPIO==0.10.0 \
     argparse==1.2.1 \
     bottle==0.12.8 \
@@ -116,6 +118,9 @@ sudo pip install \
 5. `cp frontend/config/temperature.controller.conf /etc/nginx/conf.d/`
 6.  Add `temperature.controller` to `/etc/hosts` at the end of the line that begins with `127.0.0.1`
 7. `mkdir -p /var/log/temperatures`
+8. `echo "i2c-dev" >> /etc/modules`
+9. `echo "i2c-bcm2708" >> /etc/modules`
+10. `wget http://www.robogaia.com/uploads/6/8/0/9/6809982/robogaia_temperature_controller.tar.gz`
 
 . `sudo supervisorctl reread && sudo supervisorctl reload`
 
