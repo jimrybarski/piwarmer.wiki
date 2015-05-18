@@ -121,6 +121,9 @@ pip install \
 8. `echo "i2c-dev" >> /etc/modules`
 9. `echo "i2c-bcm2708" >> /etc/modules`
 10. `wget http://www.robogaia.com/uploads/6/8/0/9/6809982/robogaia_temperature_controller.tar.gz`
+11. `tar -xzvf robogaia_temperature_controller.tar.gz`
+12. `cd robogaia_temperature_controller`
+13. 
 
 . `sudo supervisorctl reread && sudo supervisorctl reload`
 
