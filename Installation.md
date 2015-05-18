@@ -17,6 +17,11 @@ Get NOOBS from [here](https://www.raspberrypi.org/downloads/).
     ]
 }
 ```
-     
+  4. Add `silentinstall` to the end of the line in `recovery.cmdline`
+  5. Make sure your Ethernet connection is shared. Put the SD card in the Raspberry Pi and power it up.
+  6. <b>Wait 20-30 minutes</b> for the OS to install and configure itself.
+  7. Observe `/var/log/syslog` and get the Pi's IP address.
+  8. `ssh pi@IP_ADDRESS` with password `raspberry`
+
 The instructions for that came from [here](http://raspberrypi.stackexchange.com/questions/15192/installing-raspbian-from-noobs-without-display).
 
