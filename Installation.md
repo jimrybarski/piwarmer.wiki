@@ -80,10 +80,13 @@ rsn_pairwise=CCMP
 auth_algs=1
 macaddr_acl=0 
 ```
-  11. Shut down the Raspberry Pi and disconnect the power cable.
-  12. Plug in the Wifi dongle and attach the thermocouple and GPIO connectors.
-  13. Plug the Raspberry Pi back in and restart it.
-  14. You should see the `tempcontroller` hotspot available shortly.
+  11. Uncomment and update the following line in `/etc/default/hostapd` to make the WiFi turn on automatically:
+      `DAEMON_CONF="/etc/hostapd/hostapd.conf"`
+
+  12. Shut down the Raspberry Pi and disconnect the power cable.
+  13. Plug in the Wifi dongle and attach the thermocouple and GPIO connectors.
+  14. Plug the Raspberry Pi back in and restart it.
+  15. You should see the `tempcontroller` hotspot available shortly.
 
 ### Install Temperature Controller software
 
