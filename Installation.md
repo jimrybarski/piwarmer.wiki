@@ -129,3 +129,8 @@ pip install \
 16. `sudo supervisorctl reread && sudo supervisorctl reload`
 
 The backend should be running now.
+
+### Fake Website
+
+1. `sudo apt-get install dnsmasq`
+2. Add `address=/temperature.controller/127.0.0.1` to the file `/etc/dnsmasq.conf`
