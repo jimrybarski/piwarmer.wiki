@@ -112,21 +112,29 @@ pip install \
     wsgiref==0.1.2
 ```
 
-2. `cd /opt/ && sudo git clone https://github.com/jimrybarski/raspberrypid.git` && cd raspberrypid
-3. `cp api.conf /etc/supervisor/conf.d/`
-4. `cp backend.conf /etc/supervisor/conf.d/`
-5. `cp frontend/config/temperature.controller.conf /etc/nginx/conf.d/`
-6.  Add `temperature.controller` to `/etc/hosts` at the end of the line that begins with `127.0.0.1`
-7. `mkdir -p /var/log/temperatures`
-8. `echo "i2c-dev" >> /etc/modules`
-9. `echo "i2c-bcm2708" >> /etc/modules`
-10. `wget http://www.robogaia.com/uploads/6/8/0/9/6809982/robogaia_temperature_controller.tar.gz`
-11. `tar -xzvf robogaia_temperature_controller.tar.gz`
-12. `cd robogaia_temperature_controller`
-13. `./temperature_controller_install`
-14. `./temperature_controller_init`
-15. Reboot the Raspberry Pi.
-16. `sudo supervisorctl reread && sudo supervisorctl reload`
+```
+cd /opt/ && sudo git clone https://github.com/jimrybarski/raspberrypid.git` && cd raspberrypid
+cp api.conf /etc/supervisor/conf.d/`
+cp backend.conf /etc/supervisor/conf.d/`
+cp frontend/config/temperature.controller.conf /etc/nginx/conf.d/`
+```
+
+Add `temperature.controller` to `/etc/hosts` at the end of the line that begins with `127.0.0.1`
+
+```
+mkdir -p /var/log/temperatures
+echo "i2c-dev" >> /etc/modules
+echo "i2c-bcm2708" >> /etc/modules
+wget http://www.robogaia.com/uploads/6/8/0/9/6809982/robogaia_temperature_controller.tar.gz
+tar -xzvf robogaia_temperature_controller.tar.gz
+cd robogaia_temperature_controller
+./temperature_controller_install
+./temperature_controller_init
+```
+
+Reboot the Raspberry Pi.
+
+`sudo supervisorctl reread && sudo supervisorctl reload`
 
 The backend should be running now.
 
