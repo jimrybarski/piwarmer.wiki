@@ -113,7 +113,7 @@ pip install \
 ```
 
 ```
-cd /opt/ && sudo git clone https://github.com/jimrybarski/raspberrypid.git` && cd raspberrypid
+cd /opt/ && sudo git clone https://github.com/jimrybarski/raspberrypid.git && cd raspberrypid
 cp api.conf /etc/supervisor/conf.d/
 cp backend.conf /etc/supervisor/conf.d/
 cp frontend/config/temperature.controller.conf /etc/nginx/conf.d/
