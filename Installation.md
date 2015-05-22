@@ -41,16 +41,16 @@ I2C
 Reboot the Raspberry Pi.
 
 ### Install WiFi
-
-  1. `sudo apt-get install bridge-utils hostapd`
-  2. `wget http://www.daveconroy.com/wp3/wp-content/uploads/2013/07/hostapd.zip`
-  3. `unzip hostapd.zip`
-  4. `sudo mv /usr/sbin/hostapd /usr/sbin/hostapd.bak`
-  5. `sudo mv hostapd /usr/sbin/hostapd.edimax`
-  6. `sudo ln -sf /usr/sbin/hostapd.edimax /usr/sbin/hostapd`
-  7. `sudo chown root.root /usr/sbin/hostapd`
-  8. `sudo chmod 755 /usr/sbin/hostapd`
-  9. `sudo nano /etc/network/interfaces`
+```
+sudo apt-get install bridge-utils hostapd
+wget http://www.daveconroy.com/wp3/wp-content/uploads/2013/07/hostapd.zip
+unzip hostapd.zip
+sudo mv /usr/sbin/hostapd /usr/sbin/hostapd.bak
+sudo mv hostapd /usr/sbin/hostapd.edimax
+sudo ln -sf /usr/sbin/hostapd.edimax /usr/sbin/hostapd
+sudo chown root.root /usr/sbin/hostapd
+sudo chmod 755 /usr/sbin/hostapd
+sudo nano /etc/network/interfaces
 ```
     #loopback adapter
     auto lo
@@ -61,7 +61,10 @@ Reboot the Raspberry Pi.
 
     #bridge
     auto br0
-    iface br0 inet dhcp
+    iface br0 inet static
+        address 10.10.10.10
+        netmask 255.255.255.0
+        broadcast 10.10.10.255
     bridge_ports eth0 wlan0
 ```
   10. `sudo nano /etc/hostapd/hostapd.conf`
