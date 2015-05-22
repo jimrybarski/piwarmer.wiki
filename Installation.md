@@ -67,21 +67,15 @@ sudo nano /etc/network/interfaces
         broadcast 10.10.10.255
     bridge_ports eth0 wlan0
 ```
-  10. `sudo nano /etc/hostapd/hostapd.conf`
+
+`sudo nano /etc/hostapd/hostapd.conf`
+
 ```
 interface=wlan0
 driver=rtl871xdrv
 bridge=br0
 ssid=tempcontrol
 channel=1
-wmm_enabled=0
-wpa=1
-wpa_passphrase=tempcontrol
-wpa_key_mgmt=WPA-PSK
-wpa_pairwise=TKIP
-rsn_pairwise=CCMP
-auth_algs=1
-macaddr_acl=0 
 ```
   11. Uncomment and update the following line in `/etc/default/hostapd` to make the WiFi turn on automatically:
       `DAEMON_CONF="/etc/hostapd/hostapd.conf"`
