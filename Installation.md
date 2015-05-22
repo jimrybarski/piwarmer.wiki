@@ -51,7 +51,7 @@ sudo ln -sf /usr/sbin/hostapd.edimax /usr/sbin/hostapd
 sudo chown root.root /usr/sbin/hostapd
 sudo chmod 755 /usr/sbin/hostapd
 sudo nano /etc/network/interfaces
-```
+
     #loopback adapter
     auto lo
     iface lo inet loopback
