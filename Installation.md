@@ -40,6 +40,9 @@ I2C
 
 Reboot the Raspberry Pi.
 
+Screw everything you read below. [This link](http://raspberrypihq.com/how-to-turn-a-raspberry-pi-into-a-wifi-router/) is right and works. Jim needs to update this wiki but didn't delete the below yet because some of it may be right and not included in that link.
+
+
 ### Install WiFi
 ```
 sudo apt-get install bridge-utils hostapd
