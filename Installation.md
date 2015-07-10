@@ -51,7 +51,9 @@ option domain-name "example.org";
 option domain-name-servers ns1.example.org, ns2.example.org;
 ```
 Uncomment the line:
-    #authoritative;
+```
+#authoritative;
+```
 
 Add the following to the end of the file:
 ```
