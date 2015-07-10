@@ -71,6 +71,19 @@ At the bottom of `/etc/default/isc-dhcp-server`, make the line with INTERFACES i
 INTERFACES="wlan0"
 ```
 
+Edit `/etc/sysctl.conf`
+Make sure this line is in the file: `net.ipv4.ip_forward=1`
+
+
+### Set up IPTables
+Run these commands:
+
+```
+sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
+sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
+```
 
 ### Install WiFi
 ```
@@ -115,6 +128,15 @@ channel=1
   13. Plug in the Wifi dongle and attach the thermocouple and heater cable.
   14. Plug the Raspberry Pi back in and restart it.
   15. You should see the `tempcontrolN` hotspot available after around two minutes.
+
+### Set up Networking to Start Automatically
+Run these commands:
+```
+sudo service hostapd start
+sudo service isc-dhcp-server start
+sudo update-rc.d hostapd enable 
+sudo update-rc.d isc-dhcp-server enable
+```
 
 ### Install Temperature Controller software
 
