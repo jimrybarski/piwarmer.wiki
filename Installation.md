@@ -18,9 +18,9 @@ Get NOOBS from [here](https://www.raspberrypi.org/downloads/).
 }
 ```
   4. Add `silentinstall` to the end of the line in `recovery.cmdline`
-  5. Make sure your Ethernet connection is shared. Put the SD card in the Raspberry Pi and power it up.
+  5. Make sure your Ethernet connection is shared and connect an ethernet cable between your Ubuntu-based laptop and the temperature controller. Run `sudo tail -f /var/log/syslog` on your laptop. Put the SD card in the Raspberry Pi and power it up.
   6. <b>Wait 20-30 minutes</b> for the OS to install and configure itself.
-  7. Observe `/var/log/syslog` and get the Pi's IP address.
+  7. In the terminal where you ran `sudo tail -f /var/log/syslog`, get the Pi's IP address. It will be on a line with an IP address and the word `raspberry`
   8. `ssh pi@IP_ADDRESS` with password `raspberry` (even if you changed it on `os.json` it won't make a difference)
 
 The instructions for that came from [here](http://raspberrypi.stackexchange.com/questions/15192/installing-raspbian-from-noobs-without-display).
@@ -31,16 +31,45 @@ Run `sudo apt-get update && sudo apt-get upgrade -y` after SSHing in.
 
 ### Configure Hardware
 
-Run `sudo raspi-config`, choose `Advanced Options` select the following:
+Run `sudo raspi-config`, choose `Advanced Options` select the following (choose 'Yes' to each question):
 
 ```
 update
 I2C
+SPI
 ```
 
-Reboot the Raspberry Pi.
+### Install DHCP server
 
-Screw everything you read below. [This link](http://raspberrypihq.com/how-to-turn-a-raspberry-pi-into-a-wifi-router/) is right and works. Jim needs to update this wiki but didn't delete the below yet because some of it may be right and not included in that link.
+Reboot the Raspberry Pi.
+Run `sudo apt-get install isc-dhcp-server`
+
+Open up `/etc/dhcp/dhcpd.conf`
+Comment out the following lines:
+```
+option domain-name "example.org";
+option domain-name-servers ns1.example.org, ns2.example.org;
+```
+Uncomment the line:
+    #authoritative;
+
+Add the following to the end of the file:
+```
+subnet 192.168.10.0 netmask 255.255.255.0 {
+ range 192.168.10.10 192.168.10.20;
+ option broadcast-address 192.168.10.255;
+ option routers 192.168.10.1;
+ default-lease-time 600;
+ max-lease-time 7200;
+ option domain-name "local-network";
+ option domain-name-servers 8.8.8.8, 8.8.4.4;
+}
+```
+
+At the bottom of `/etc/default/isc-dhcp-server`, make the line with INTERFACES in it be:
+```
+INTERFACES="wlan0"
+```
 
 
 ### Install WiFi
@@ -53,40 +82,39 @@ sudo mv hostapd /usr/sbin/hostapd.edimax
 sudo ln -sf /usr/sbin/hostapd.edimax /usr/sbin/hostapd
 sudo chown root.root /usr/sbin/hostapd
 sudo chmod 755 /usr/sbin/hostapd
-sudo nano /etc/network/interfaces
 
-    #loopback adapter
-    auto lo
-    iface lo inet loopback
+Make `/etc/network/interfaces` be as follows:
 
-    #wired adapter
-    iface eth0 inet dhcp
+```
+auto lo
+iface lo inet loopback
+auto eth0
+iface eth0 inet dhcp
 
-    #bridge
-    auto br0
-    iface br0 inet static
-        address 10.10.10.10
-        netmask 255.255.255.0
-        broadcast 10.10.10.255
-    bridge_ports eth0 wlan0
+allow-hotplug wlan0
+    iface wlan0 inet static
+    address 192.168.10.1
+    netmask 255.255.255.0
+
+up iptables-restore < /etc/iptables.ipv4.nat
 ```
 
-`sudo nano /etc/hostapd/hostapd.conf`
+Make `/etc/hostapd/hostapd.conf` be as follows (using a number instead of `N` since we will have many temperature controllers in the same room:
 
 ```
 interface=wlan0
 driver=rtl871xdrv
-bridge=br0
-ssid=tempcontrol
+ssid=tempcontrolN
 channel=1
 ```
+
   11. Uncomment and update the following line in `/etc/default/hostapd` to make the WiFi turn on automatically:
       `DAEMON_CONF="/etc/hostapd/hostapd.conf"`
 
   12. Shut down the Raspberry Pi and disconnect the power cable.
-  13. Plug in the Wifi dongle and attach the thermocouple and GPIO connectors.
+  13. Plug in the Wifi dongle and attach the thermocouple and heater cable.
   14. Plug the Raspberry Pi back in and restart it.
-  15. You should see the `tempcontroller` hotspot available shortly.
+  15. You should see the `tempcontrolN` hotspot available after around two minutes.
 
 ### Install Temperature Controller software
 
@@ -113,7 +141,14 @@ pip install \
     redis==2.10.3 \
     smbus-cffi==0.4.1 \
     wsgiref==0.1.2
+
+git clone https://github.com/adafruit/Adafruit_Python_MAX31855.git
+cd Adafruit_Python_MAX31855
+sudo python setup.py install
+
 ```
+
+2. Now get the custom temperature controller software:
 
 ```
 cd /opt/ && sudo git clone https://github.com/jimrybarski/raspberrypid.git && cd raspberrypid
@@ -122,26 +157,18 @@ cp backend.conf /etc/supervisor/conf.d/
 cp frontend/config/temperature.controller.conf /etc/nginx/conf.d/
 ```
 
-Add `temperature.controller` to `/etc/hosts` at the end of the line that begins with `127.0.0.1`
+3. Setup some config files and other various things. Some of these might not be necessary.
 
 ```
 mkdir -p /var/log/temperatures
 echo "i2c-dev" >> /etc/modules
 echo "i2c-bcm2708" >> /etc/modules
-wget http://www.robogaia.com/uploads/6/8/0/9/6809982/robogaia_temperature_controller.tar.gz
-tar -xzvf robogaia_temperature_controller.tar.gz
-cd robogaia_temperature_controller
-./temperature_controller_install
-./temperature_controller_init
+echo "snd-bcm2835" >> /etc/modules
 ```
 
 Reboot the Raspberry Pi.
 
 `sudo supervisorctl reread && sudo supervisorctl reload`
 
-The backend should be running now.
+The backend should be running now and should also start automatically whenever you power up the device.
 
-### Fake Website
-
-1. `sudo apt-get install dnsmasq`
-2. Add `address=/temperature.controller/127.0.0.1` to the file `/etc/dnsmasq.conf`
