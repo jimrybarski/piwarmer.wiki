@@ -127,11 +127,6 @@ channel=1
   11. Uncomment and update the following line in `/etc/default/hostapd` to make the WiFi turn on automatically:
       `DAEMON_CONF="/etc/hostapd/hostapd.conf"`
 
-  12. Shut down the Raspberry Pi and disconnect the power cable.
-  13. Plug in the Wifi dongle and attach the thermocouple and heater cable.
-  14. Plug the Raspberry Pi back in and restart it.
-  15. You should see the `tempcontrolN` hotspot available after around two minutes.
-
 ### Set up Networking to Start Automatically
 Run these commands:
 ```
@@ -141,8 +136,14 @@ sudo update-rc.d hostapd enable
 sudo update-rc.d isc-dhcp-server enable
 ```
 
-### Install Temperature Controller software
+### Reboot
+  1. Shut down the Raspberry Pi and disconnect the power cable.
+  2. Plug in the Wifi dongle and attach the thermocouple and heater cable.
+  3. Plug the Raspberry Pi back in and restart it.
+  4. You should see the `tempcontrolN` hotspot available after around two minutes.
 
+
+### Install Temperature Controller software
 1. Install packages:
 ```
 apt-get update && apt-get install -y \
