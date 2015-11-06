@@ -181,12 +181,17 @@ cd /opt/ && sudo git clone https://github.com/jimrybarski/raspberrypid.git && cd
 cp api.conf /etc/supervisor/conf.d/
 cp backend.conf /etc/supervisor/conf.d/
 cp frontend/config/temperature.controller.conf /etc/nginx/conf.d/
+cp frontend/config/nginx.conf /etc/nginx/nginx.conf
 ```
 
 3. Setup some config files and other various things. Some of these might not be necessary.
 
 ```
 mkdir -p /var/log/temperatures
+mkdir /var/temp_control
+cd /opt/raspberrypid/backend/api
+python manage.py makemigrations
+python manage.py migrate
 echo "i2c-dev" >> /etc/modules
 echo "i2c-bcm2708" >> /etc/modules
 echo "snd-bcm2835" >> /etc/modules
