@@ -183,6 +183,7 @@ cp api.conf /etc/supervisor/conf.d/
 cp backend.conf /etc/supervisor/conf.d/
 cp frontend/config/temperature.controller.conf /etc/nginx/conf.d/
 cp frontend/config/nginx.conf /etc/nginx/nginx.conf
+cd interface && python setup.py install
 ```
 
 3. Setup some config files and other various things. Some of these might not be necessary.
