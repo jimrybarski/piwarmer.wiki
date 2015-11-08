@@ -159,6 +159,7 @@ apt-get update && apt-get install -y \
     supervisor
 
 pip install \
+    gunicorn==19.3.0 \
     RPIO==0.10.0 \
     argparse==1.2.1 \
     bottle==0.12.8 \
