@@ -99,7 +99,7 @@ sudo chown root.root /usr/sbin/hostapd
 sudo chmod 755 /usr/sbin/hostapd
 ```
 
-Make `/etc/network/interfaces` be as follows:
+Make `/etc/network/interfaces` be as follows (again replacing the **N** as you did above):
 
 ```
 auto lo
@@ -109,7 +109,7 @@ iface eth0 inet dhcp
 
 allow-hotplug wlan0
     iface wlan0 inet static
-    address 192.168.10.1
+    address 192.168.10.N
     netmask 255.255.255.0
 
 up iptables-restore < /etc/iptables.ipv4.nat
