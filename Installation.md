@@ -199,6 +199,13 @@ echo "i2c-dev" >> /etc/modules
 echo "i2c-bcm2708" >> /etc/modules
 echo "snd-bcm2835" >> /etc/modules
 ```
+4. Install the website:
+
+```
+mkdir /srv/www
+sudo ln -s /opt/raspberrypid/frontend/* /srv/www/
+sudo chown -R pi:pi /srv/www
+```
 
 Reboot the Raspberry Pi.
 
