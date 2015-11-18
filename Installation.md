@@ -55,12 +55,12 @@ Uncomment the line:
 #authoritative;
 ```
 
-Add the following to the end of the file (replacing the **N** with 1 or a unique number if you have several Pi Warmers):
+Add the following to the end of the file (replacing the **N** in `192.168.10.N` with 1 or a unique number if you have several Pi Warmers):
 ```
 subnet 192.168.10.0 netmask 255.255.255.0 {
  range 192.168.10.10 192.168.10.20;
  option broadcast-address 192.168.10.255;
- option routers 192.168.10.**N**;
+ option routers 192.168.10.N;
  default-lease-time 600;
  max-lease-time 7200;
  option domain-name "local-network";
