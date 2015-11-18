@@ -130,8 +130,6 @@ channel=1
 ### Set up Networking to Start Automatically
 Run these commands:
 ```
-sudo service hostapd start
-sudo service isc-dhcp-server start
 sudo update-rc.d hostapd enable 
 sudo update-rc.d isc-dhcp-server enable
 ```
