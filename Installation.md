@@ -157,6 +157,8 @@ apt-get update && apt-get install -y \
     supervisor
 
 pip install \
+    Django \
+    djangorestframework \
     gunicorn==19.3.0 \
     RPIO==0.10.0 \
     argparse==1.2.1 \
