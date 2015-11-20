@@ -191,6 +191,7 @@ cd interface && python setup.py install
 
 ```
 mkdir -p /var/log/piwarmer
+mkdir -p /var/temp_control
 cd /opt/raspberrypid/backend/api
 python manage.py makemigrations
 python manage.py migrate
