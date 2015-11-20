@@ -18,9 +18,9 @@ Get NOOBS from [here](https://www.raspberrypi.org/downloads/).
 }
 ```
   4. Add `silentinstall` to the end of the line in `recovery.cmdline`
-  5. Make sure your Ethernet connection is shared and connect an ethernet cable between your Ubuntu-based laptop and the temperature controller. Run `sudo tail -f /var/log/syslog` on your laptop. Put the SD card in the Raspberry Pi and power it up.
+  5. Make sure your Ethernet connection is shared and connect an ethernet cable between your Ubuntu-based laptop and the temperature controller. Run `sudo tail -f /var/log/syslog | grep raspberry` on your laptop. Put the SD card in the Raspberry Pi and power it up.
   6. <b>Wait 20-30 minutes</b> for the OS to install and configure itself.
-  7. In the terminal where you ran `sudo tail -f /var/log/syslog`, get the Pi's IP address. It will be on a line with an IP address and the word `raspberry`
+  7. In the terminal where you are monitoring syslog, get the Pi's IP address.
   8. `ssh pi@IP_ADDRESS` with password `raspberry` (even if you changed it on `os.json` it won't make a difference)
 
 The instructions for that came from [here](http://raspberrypi.stackexchange.com/questions/15192/installing-raspbian-from-noobs-without-display).
