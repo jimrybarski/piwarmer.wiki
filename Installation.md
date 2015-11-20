@@ -190,8 +190,7 @@ cd interface && python setup.py install
 3. Setup some config files and other various things. Some of these might not be necessary.
 
 ```
-mkdir -p /var/log/temperatures
-mkdir /var/temp_control
+mkdir -p /var/log/piwarmer
 cd /opt/raspberrypid/backend/api
 python manage.py makemigrations
 python manage.py migrate
