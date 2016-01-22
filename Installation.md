@@ -120,8 +120,16 @@ Make `/etc/hostapd/hostapd.conf` be as follows (using a number instead of `N` si
 ```
 interface=wlan0
 driver=rtl871xdrv
-ssid=tempcontrolN
+ssid=tempcontrol
 channel=1
+macaddr_acl=0
+auth_algs=1
+ignore_broadcast_ssid=0
+wpa=3
+wpa_passphrase=my_s3cr3t_p4ssw0rd
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP
+rsn_pairwise=CCMP
 ```
 
   11. Uncomment and update the following line in `/etc/default/hostapd` to make the WiFi turn on automatically:
